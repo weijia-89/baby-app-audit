@@ -1,0 +1,266 @@
+{
+  "apps": [
+    "com.angry.shark.studio.nurturelock",
+    "com.clicksie.nuboapp",
+    "com.pebbi.android",
+    "org.babybuddy.babybuddy",
+    "com.amila.parenting",
+    "com.drillyapps.babydaybook",
+    "com.hp.babyapp",
+    "com.mimiapp.mimilog",
+    "com.naraorganics.nara",
+    "com.heartfulsprout.baby",
+    "com.pixykid.app",
+    "com.babycenter.pregnancytracker",
+    "com.bellyBloom.pregnancy.tracker",
+    "com.nanit.baby",
+    "com.hp.pregnancy.lite",
+    "com.wte.view"
+  ],
+  "comparison_timestamp": "2026-12-19T12:17:34Z",
+  "shared_trackers": [
+    "AppsFlyer",
+    "DoubleClick",
+    "Facebook",
+    "Google",
+    "Microsoft Clarity",
+    "RevenueCat",
+    "Scorecard Research"
+  ],
+  "similar_endpoints": [
+    {
+      "host": "api.revenuecat.com",
+      "apps": [
+        "com.angry.shark.studio.nurturelock",
+        "com.drillyapps.babydaybook"
+      ],
+      "flow_counts": {
+        "com.angry.shark.studio.nurturelock": 1,
+        "com.drillyapps.babydaybook": 1
+      }
+    },
+    {
+      "host": "census-app.scorecardresearch.com",
+      "apps": [
+        "com.babycenter.pregnancytracker",
+        "com.wte.view"
+      ],
+      "flow_counts": {
+        "com.babycenter.pregnancytracker": 1,
+        "com.wte.view": 1
+      }
+    },
+    {
+      "host": "firebaseinstallations.googleapis.com",
+      "apps": [
+        "com.amila.parenting",
+        "com.bellyBloom.pregnancy.tracker",
+        "com.clicksie.nuboapp",
+        "com.drillyapps.babydaybook",
+        "com.hp.pregnancy.lite",
+        "com.nanit.baby",
+        "com.pebbi.android",
+        "com.wte.view"
+      ],
+      "flow_counts": {
+        "com.clicksie.nuboapp": 1,
+        "com.pebbi.android": 1,
+        "com.amila.parenting": 1,
+        "com.drillyapps.babydaybook": 1,
+        "com.bellyBloom.pregnancy.tracker": 1,
+        "com.nanit.baby": 1,
+        "com.hp.pregnancy.lite": 1,
+        "com.wte.view": 1
+      }
+    },
+    {
+      "host": "firebaseremoteconfig.googleapis.com",
+      "apps": [
+        "com.amila.parenting",
+        "com.bellyBloom.pregnancy.tracker",
+        "com.drillyapps.babydaybook",
+        "com.hp.babyapp",
+        "com.hp.pregnancy.lite",
+        "com.nanit.baby",
+        "com.wte.view"
+      ],
+      "flow_counts": {
+        "com.amila.parenting": 1,
+        "com.drillyapps.babydaybook": 1,
+        "com.hp.babyapp": 1,
+        "com.bellyBloom.pregnancy.tracker": 1,
+        "com.nanit.baby": 1,
+        "com.hp.pregnancy.lite": 1,
+        "com.wte.view": 1
+      }
+    },
+    {
+      "host": "firebaseremoteconfigrealtime.googleapis.com",
+      "apps": [
+        "com.drillyapps.babydaybook",
+        "com.nanit.baby"
+      ],
+      "flow_counts": {
+        "com.drillyapps.babydaybook": 1,
+        "com.nanit.baby": 1
+      }
+    },
+    {
+      "host": "fundingchoicesmessages.google.com",
+      "apps": [
+        "com.amila.parenting",
+        "com.bellyBloom.pregnancy.tracker"
+      ],
+      "flow_counts": {
+        "com.amila.parenting": 1,
+        "com.bellyBloom.pregnancy.tracker": 1
+      }
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "apps": [
+        "com.babycenter.pregnancytracker",
+        "com.bellyBloom.pregnancy.tracker",
+        "com.hp.babyapp"
+      ],
+      "flow_counts": {
+        "com.hp.babyapp": 1,
+        "com.babycenter.pregnancytracker": 1,
+        "com.bellyBloom.pregnancy.tracker": 1
+      }
+    },
+    {
+      "host": "graph.facebook.com",
+      "apps": [
+        "com.bellyBloom.pregnancy.tracker",
+        "com.hp.babyapp",
+        "com.hp.pregnancy.lite"
+      ],
+      "flow_counts": {
+        "com.hp.babyapp": 1,
+        "com.bellyBloom.pregnancy.tracker": 1,
+        "com.hp.pregnancy.lite": 1
+      }
+    }
+  ],
+  "data_volume": {
+    "com.angry.shark.studio.nurturelock": {
+      "total_flows": 2,
+      "tracker_flows": 2,
+      "total_request_bytes": 0,
+      "total_response_bytes": 452
+    },
+    "com.clicksie.nuboapp": {
+      "total_flows": 3,
+      "tracker_flows": 3,
+      "total_request_bytes": 1482,
+      "total_response_bytes": 788
+    },
+    "com.pebbi.android": {
+      "total_flows": 2,
+      "tracker_flows": 1,
+      "total_request_bytes": 135,
+      "total_response_bytes": 890
+    },
+    "org.babybuddy.babybuddy": {
+      "total_flows": 0,
+      "tracker_flows": 0,
+      "total_request_bytes": 0,
+      "total_response_bytes": 0
+    },
+    "com.amila.parenting": {
+      "total_flows": 4,
+      "tracker_flows": 4,
+      "total_request_bytes": 1917,
+      "total_response_bytes": 2811
+    },
+    "com.drillyapps.babydaybook": {
+      "total_flows": 9,
+      "tracker_flows": 9,
+      "total_request_bytes": 5924,
+      "total_response_bytes": 14535
+    },
+    "com.hp.babyapp": {
+      "total_flows": 12,
+      "tracker_flows": 11,
+      "total_request_bytes": 3565,
+      "total_response_bytes": 862672
+    },
+    "com.mimiapp.mimilog": {
+      "total_flows": 0,
+      "tracker_flows": 0,
+      "total_request_bytes": 0,
+      "total_response_bytes": 0
+    },
+    "com.naraorganics.nara": {
+      "total_flows": 1,
+      "tracker_flows": 1,
+      "total_request_bytes": 60387,
+      "total_response_bytes": 233
+    },
+    "com.heartfulsprout.baby": {
+      "total_flows": 0,
+      "tracker_flows": 0,
+      "total_request_bytes": 0,
+      "total_response_bytes": 0
+    },
+    "com.pixykid.app": {
+      "total_flows": 0,
+      "tracker_flows": 0,
+      "total_request_bytes": 0,
+      "total_response_bytes": 0
+    },
+    "com.babycenter.pregnancytracker": {
+      "total_flows": 23,
+      "tracker_flows": 20,
+      "total_request_bytes": 18218,
+      "total_response_bytes": 6220
+    },
+    "com.bellyBloom.pregnancy.tracker": {
+      "total_flows": 15,
+      "tracker_flows": 15,
+      "total_request_bytes": 9674,
+      "total_response_bytes": 832375
+    },
+    "com.nanit.baby": {
+      "total_flows": 5,
+      "tracker_flows": 3,
+      "total_request_bytes": 1004,
+      "total_response_bytes": 117926
+    },
+    "com.hp.pregnancy.lite": {
+      "total_flows": 5,
+      "tracker_flows": 5,
+      "total_request_bytes": 1921,
+      "total_response_bytes": 170399
+    },
+    "com.wte.view": {
+      "total_flows": 14,
+      "tracker_flows": 13,
+      "total_request_bytes": 26649,
+      "total_response_bytes": 63762
+    }
+  },
+  "regime_coverage": {
+    "com.angry.shark.studio.nurturelock": "unknown",
+    "com.clicksie.nuboapp": "unknown",
+    "com.pebbi.android": "RED",
+    "org.babybuddy.babybuddy": "unknown",
+    "com.amila.parenting": "unknown",
+    "com.drillyapps.babydaybook": "unknown",
+    "com.hp.babyapp": "unknown",
+    "com.mimiapp.mimilog": "unknown",
+    "com.naraorganics.nara": "unknown",
+    "com.heartfulsprout.baby": "unknown",
+    "com.pixykid.app": "unknown",
+    "com.babycenter.pregnancytracker": "unknown",
+    "com.bellyBloom.pregnancy.tracker": "unknown",
+    "com.nanit.baby": "unknown",
+    "com.hp.pregnancy.lite": "unknown",
+    "com.wte.view": "unknown"
+  },
+  "shared_mechanisms": [
+    "analytics",
+    "firebase"
+  ]
+}
