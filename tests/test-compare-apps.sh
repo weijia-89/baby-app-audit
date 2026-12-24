@@ -226,6 +226,38 @@ else
     pass "Integration test skipped (test-capture.har not found)"
 fi
 
+# Test 12: committed 16-app corpus comparison
+echo "Test 12: comparison-corpus-16.json exists, lists 16 packages, and matches schema"
+CORPUS="$REPO_DIR/results/comparison-corpus-16.json"
+SCHEMA="$REPO_DIR/results/comparison.schema.json"
+EXPECTED_APPS="com.angry.shark.studio.nurturelock com.clicksie.nuboapp com.pebbi.android org.babybuddy.babybuddy com.amila.parenting com.drillyapps.babydaybook com.hp.babyapp com.mimiapp.mimilog com.naraorganics.nara com.heartfulsprout.baby com.pixykid.app com.babycenter.pregnancytracker com.bellyBloom.pregnancy.tracker com.nanit.baby com.hp.pregnancy.lite com.wte.view"
+if [ ! -f "$CORPUS" ]; then
+    fail "results/comparison-corpus-16.json is missing"
+else
+    APP_COUNT=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(len(d.get('apps', [])))" "$CORPUS" 2>/dev/null) || APP_COUNT=""
+    if [ "$APP_COUNT" != "16" ]; then
+        fail "apps length is not 16 (got '$APP_COUNT')"
+    else
+        pass "apps length is 16"
+    fi
+    GOT_APPS=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(' '.join(sorted(d.get('apps', []))))" "$CORPUS" 2>/dev/null) || GOT_APPS=""
+    WANT_APPS=$(python3 -c "import sys; print(' '.join(sorted(sys.argv[1:])))" $EXPECTED_APPS)
+    if [ "$GOT_APPS" = "$WANT_APPS" ]; then
+        pass "apps array contains the 16 corpus package names"
+    else
+        fail "apps array does not match the 16 corpus package names"
+    fi
+    if python3 -c "import jsonschema" 2>/dev/null || [ -x "$REPO_DIR/.test-venv/bin/python" ]; then
+        if $PYTHON -c "import json, jsonschema, sys; schema=json.load(open(sys.argv[1])); data=json.load(open(sys.argv[2])); jsonschema.validate(data, schema)" "$SCHEMA" "$CORPUS" 2>/dev/null; then
+            pass "comparison-corpus-16.json validates against comparison.schema.json"
+        else
+            fail "comparison-corpus-16.json failed schema validation"
+        fi
+    else
+        fail "jsonschema is required to validate comparison-corpus-16.json"
+    fi
+fi
+
 echo ""
 if [ "$FAILED" -eq 0 ]; then
     echo "=== ALL TESTS PASSED ==="
