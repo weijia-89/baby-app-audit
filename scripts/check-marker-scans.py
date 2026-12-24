@@ -2,7 +2,10 @@
 """Check committed marker-scan reports.
 
 Default directory: results/marker-scans/
+The default corpus must contain the 12 committed report names.
 Pass another directory to check reports that are not committed yet.
+A fixture directory with none of those 12 names keeps the old scan-only behavior.
+A directory that already holds one required name must hold all 12.
 
 --strict also loads jsonschema and checks each report against
 results/synthetic-baby-data.schema.json. The lint job does not install
@@ -37,10 +40,39 @@ FINDING_KEYS = (
     "recipient_class",
     "side",
 )
+REQUIRED_REPORTS = (
+    "amila-20260817.json",
+    "amila-20260825.json",
+    "baby-daybook-20261004.json",
+    "baby-plus-20260816.json",
+    "baby-plus-20260819.json",
+    "baby-plus-20260821.json",
+    "baby-plus-20260825.json",
+    "mimilog-20261004.json",
+    "nubo-20260818.json",
+    "nurture-lock-20261004.json",
+    "pebbi-20261004.json",
+    "pebbi-profile-20261004.json",
+)
 
 
 def fail(message):
     print(f"ERROR: {message}", file=sys.stderr)
+    return 1
+
+
+def require_committed_reports(reports, is_default):
+    names = {path.name for path in reports}
+    required_present = [name for name in REQUIRED_REPORTS if name in names]
+    if not is_default and not required_present:
+        return 0
+    missing = [name for name in REQUIRED_REPORTS if name not in names]
+    if not missing:
+        return 0
+    print(
+        "ERROR: missing required marker-scan reports: " + ", ".join(missing),
+        file=sys.stderr,
+    )
     return 1
 
 
@@ -146,16 +178,17 @@ def main(argv):
         schema = json.loads(schema_path.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         return fail(f"schema file: {exc}")
+    default_dir = repo / "results" / "marker-scans"
     if args:
         report_dir = Path(args[0])
         if not report_dir.is_dir():
             return fail(f"report directory missing: {report_dir}")
+        is_default = report_dir.resolve() == default_dir.resolve()
     else:
-        report_dir = repo / "results" / "marker-scans"
+        report_dir = default_dir
         if not report_dir.is_dir():
-            print("marker-scan reports checked: 0")
-            print("no committed marker-scan reports")
-            return 0
+            return fail(f"report directory missing: {report_dir}")
+        is_default = True
     reports = sorted(path for path in report_dir.glob("*.json") if path.is_file())
     status = 0
     for path in reports:
@@ -170,6 +203,8 @@ def main(argv):
             status = 1
         if strict and strict_validate(schema, report, path.name) != 0:
             status = 1
+    if require_committed_reports(reports, is_default) != 0:
+        status = 1
     if strict and not reports:
         try:
             from jsonschema import Draft7Validator

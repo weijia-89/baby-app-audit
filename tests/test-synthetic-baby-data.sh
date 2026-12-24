@@ -340,3 +340,60 @@ if python3 -c 'import jsonschema' >/dev/null 2>&1; then
         exit 1
     fi
 fi
+
+# Default committed corpus must still check all 12 reports.
+default_out="$(python3 "$repo_root/scripts/check-marker-scans.py")"
+if [ "$default_out" != "marker-scan reports checked: 12" ]; then
+    echo "ERROR: default corpus check did not report 12 files" >&2
+    echo "$default_out" >&2
+    exit 1
+fi
+if python3 -c 'import jsonschema' >/dev/null 2>&1; then
+    python3 "$repo_root/scripts/check-marker-scans.py" --strict
+fi
+
+# A fixture directory with none of the 12 committed names keeps current behavior.
+empty_fixture="$tmp_dir/empty-fixture"
+mkdir -p "$empty_fixture"
+python3 "$repo_root/scripts/check-marker-scans.py" "$empty_fixture"
+
+# Copy the 12 committed reports, delete one copy, and require a non-zero exit.
+corpus_full="$tmp_dir/corpus-full"
+mkdir -p "$corpus_full"
+cp "$repo_root/results/marker-scans/amila-20260817.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/amila-20260825.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/baby-daybook-20261004.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/baby-plus-20260816.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/baby-plus-20260819.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/baby-plus-20260821.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/baby-plus-20260825.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/mimilog-20261004.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/nubo-20260818.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/nurture-lock-20261004.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/pebbi-20261004.json" "$corpus_full/"
+cp "$repo_root/results/marker-scans/pebbi-profile-20261004.json" "$corpus_full/"
+python3 "$repo_root/scripts/check-marker-scans.py" "$corpus_full"
+corpus_missing="$tmp_dir/corpus-missing"
+mkdir -p "$corpus_missing"
+cp "$corpus_full/"*.json "$corpus_missing/"
+rm "$corpus_missing/amila-20260817.json"
+if python3 "$repo_root/scripts/check-marker-scans.py" "$corpus_missing"; then
+    echo "ERROR: checker accepted a corpus missing amila-20260817.json" >&2
+    exit 1
+fi
+
+# Missing or empty default corpus must fail. Use a copied checker tree so
+# results/marker-scans/ in this worktree stays untouched.
+fake_repo="$tmp_dir/fake-repo"
+mkdir -p "$fake_repo/scripts" "$fake_repo/results"
+cp "$repo_root/scripts/check-marker-scans.py" "$fake_repo/scripts/check-marker-scans.py"
+cp "$repo_root/results/synthetic-baby-data.schema.json" "$fake_repo/results/synthetic-baby-data.schema.json"
+if python3 "$fake_repo/scripts/check-marker-scans.py"; then
+    echo "ERROR: checker accepted a missing default corpus" >&2
+    exit 1
+fi
+mkdir -p "$fake_repo/results/marker-scans"
+if python3 "$fake_repo/scripts/check-marker-scans.py"; then
+    echo "ERROR: checker accepted an empty default corpus" >&2
+    exit 1
+fi
