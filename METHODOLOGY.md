@@ -14,7 +14,7 @@ An offline claim fails only when a flow is attributed by a UID, a decoded body f
 
 ## What I Tested
 
-I tested four baby tracking apps.
+The current corpus is 16 apps. The first batch was four baby tracking apps.
 
 | App | Type | Why I Tested It |
 | --- | --- | --- |
