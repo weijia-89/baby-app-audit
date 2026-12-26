@@ -1,7 +1,7 @@
 # CONTEXT  -  state for next agent
 
 Read this file first. It saves you from re-discovering things.
-Refreshed 2026-11-07 against `.github/workflows/test.yml` and repo `AGENTS.md`.
+Refreshed 2026-12-26 against `.github/workflows/test.yml` and repo `AGENTS.md`.
 
 ## Repo basics
 
@@ -13,11 +13,11 @@ Refreshed 2026-11-07 against `.github/workflows/test.yml` and repo `AGENTS.md`.
 - Skills: simple-english (pragmatic mode), tic, deai (`deai-scan.py` at `/Users/dubs/Projects/deai.skill/deai-scan.py`)
 - User voice: first person "I", contractions, plain words, " - " not em-dash, short declarative sentences
 
-## Current state (2026-11-07)
+## Current state (2026-12-26)
 
 - Sprint 5 closed with two standing exceptions (PR 67). 14 of 16 apps are `raw-replay` on the capture each row names in `results/RESULTS-20260803.json`. Baby Buddy and MimiLog stay `session-summary`.
 - MimiLog's capture window is closed: Google's "Complete account setup / Review your account" hold on the test account blocks store reinstall. The operator clears that review; the harness does not bypass it. Package declares no `INTERNET`.
-- PR 66 merged the marker-scan schema (`results/synthetic-baby-data.schema.json`), the strict checker (`scripts/check-marker-scans.py`), and five committed 2026-10-04 reports under `results/marker-scans/`.
+- The repo holds 12 committed marker-scan reports under `results/marker-scans/`. `scripts/check-marker-scans.py` requires those 12 reports. PR 66 merged the marker-scan schema (`results/synthetic-baby-data.schema.json`) and the checker.
 - PR 68 synced the harness version citations in `FINAL-REPORT.md` and the `APK_PRIVACY_TEST_HARNESS.md` setup block to 3.2.0.
 - Pebbi tcpdump saw DNS and TLS to `app.pebbi.co` outside the system HTTP proxy. Contents were not read. A quiet proxy window is not a negative for Pebbi.
 
@@ -30,7 +30,7 @@ Refreshed 2026-11-07 against `.github/workflows/test.yml` and repo `AGENTS.md`.
 - JSON validation: `results/schema.json`, `results/decode-traffic.schema.json`, `results/network-log.schema.json`, `results/analytics-pii.schema.json`, `results/synthetic-baby-data.schema.json`, `results/analytics-pii-20260803.json`, `results/RESULTS-20260803.json`, and every committed `results/network-log-*.json`
 - Secret scan (gitleaks)
 - `bash -n` on `scripts/run-tests.sh`, `scripts/decode-traffic.sh`, `scripts/compare-apps.sh`, `scripts/evidence-inventory.sh` (and `localonly/bursts/run-burst.sh` when present), plus `bash -n` on all `tests/*.sh`
-- Unit Tests job runs the shell suites; the marker-scan checker runs in strict mode inside `scripts/run-tests.sh --check` (5 committed reports)
+- Unit Tests job runs the shell suites. CI unit tests call `python3 scripts/check-marker-scans.py --strict`. `scripts/run-tests.sh --check` calls `python3 scripts/check-marker-scans.py` with no `--strict` flag. The checker requires 12 committed reports.
 
 ## Known CI issues
 

@@ -427,4 +427,4 @@ Play data-safety pages for the five long-report apps say they share data. That p
 
 ## Artifacts
 
-Per-app logs: links in each block. Fanout: [results/analytics-pii-20260803.json](results/analytics-pii-20260803.json). Cross-app: [results/comparison-burst-7.json](results/comparison-burst-7.json). Raw captures stay off git. They hold login tokens.
+Per-app logs: links in each block. Fanout: [results/analytics-pii-20260803.json](results/analytics-pii-20260803.json). Cross-app: [results/comparison-corpus-16.json](results/comparison-corpus-16.json) is the current 16-app comparison. Raw captures stay off git. They hold login tokens.
