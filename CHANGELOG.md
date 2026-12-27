@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.7.8 - 2026-12-24
+
+### Added
+- Pull request 92 adds `results/comparison-corpus-16.json`. That file lists 16 packages.
+
+### Fixed
+- Pull request 93 makes the marker-scan checker fail when a committed report is missing.
+
 ## 4.7.7 - 2026-11-15
 
 ### Added
