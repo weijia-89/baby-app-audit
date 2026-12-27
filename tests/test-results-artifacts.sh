@@ -67,6 +67,29 @@ assert {name: app["evidence_source"] for name, app in apps.items()} == {
     "Baby Daybook": "raw-replay", "Baby+": "raw-replay", "MimiLog": "session-summary",
 }
 
+assert results.get("harness_version") == "3.2.0", (
+    f"RESULTS harness_version {results.get('harness_version')!r} != '3.2.0'"
+)
+
+buddy = apps["Baby Buddy"]
+assert buddy["evidence_source"] == "session-summary", buddy["evidence_source"]
+assert buddy["verdict"] == "untested", buddy["verdict"]
+assert buddy.get("gate") == "G1-G10 not stored", buddy.get("gate")
+buddy_offline = buddy.get("offline_test", {})
+assert buddy_offline.get("outbound_requests_count") == 0, buddy_offline.get(
+    "outbound_requests_count"
+)
+assert buddy_offline.get("outbound_destinations") == [], buddy_offline.get(
+    "outbound_destinations"
+)
+expected_buddy_flow = (
+    "results/baby-buddy-test-20260803/artifacts/captures/baby-buddy.mitm"
+)
+buddy_flow = buddy_offline.get("flow_file", "")
+assert buddy_flow == expected_buddy_flow, (
+    f"Baby Buddy flow_file {buddy_flow!r} != {expected_buddy_flow!r}"
+)
+
 env = results["test_environment"]
 assert "android_api_level" not in env, "run-level API integer cannot describe mixed captures"
 note = env.get("api_level", "")
@@ -207,6 +230,22 @@ for path in sorted((root / "results").glob("network-log-*.json")):
             continue
         assert name in os.listdir(parent_dir), (
             f"{path.name}: capture path does not exist (exact case): {capture}"
+        )
+
+# Baby Buddy RESULTS flow_file must name a real capture when that directory
+# is present. CI checkouts omit gitignored captures, so a missing directory
+# skips. Exact case match: a case-insensitive laptop filesystem hides drift.
+buddy_flow = apps["Baby Buddy"].get("offline_test", {}).get("flow_file", "")
+if buddy_flow.startswith("results/") and " " not in buddy_flow:
+    segments = buddy_flow.split("/")
+    assert ".." not in segments and "." not in segments, (
+        f"Baby Buddy flow_file escapes results/: {buddy_flow}"
+    )
+    parent, name = os.path.split(buddy_flow)
+    parent_dir = root / parent
+    if parent_dir.is_dir():
+        assert name in os.listdir(parent_dir), (
+            f"Baby Buddy flow_file does not exist (exact case): {buddy_flow}"
         )
 
 for log in (

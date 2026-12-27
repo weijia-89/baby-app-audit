@@ -1,6 +1,6 @@
 {
   "$schema": "https://github.com/weijia-89/baby-app-audit/results/schema.json",
-  "harness_version": "3.1.0",
+  "harness_version": "3.2.0",
   "timestamp": "2026-08-03T22:30:00Z",
   "test_run_id": "baby-app-audit-20260803",
   "test_environment": {
@@ -224,7 +224,7 @@
       "offline_test": {
         "outbound_requests_count": 0,
         "outbound_destinations": [],
-        "flow_file": "results/baby-buddy-test-20260803/baby-buddy-flows.mitm"
+        "flow_file": "results/baby-buddy-test-20260803/artifacts/captures/baby-buddy.mitm"
       },
       "evidence_source": "session-summary",
       "gate": "G1-G10 not stored"
